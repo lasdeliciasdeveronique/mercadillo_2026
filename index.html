@@ -55,11 +55,11 @@
   .hero-bg {
     position: absolute; inset: -20px; z-index: 0; pointer-events: none;
     background: url("macarons-rustico.jpg") center / cover no-repeat;
-    filter: blur(5px) saturate(.85); opacity: .32;
+    filter: blur(2px) saturate(1.05); opacity: .62;
   }
   .hero-bg::after {
     content: ""; position: absolute; inset: 0;
-    background: radial-gradient(ellipse at 50% 40%, rgba(255,253,249,.25) 0%, rgba(251,246,238,.85) 70%);
+    background: radial-gradient(ellipse at 50% 40%, rgba(255,253,249,.05) 0%, rgba(251,246,238,.45) 75%);
   }
   .hero > *:not(.hero-bg) { position: relative; z-index: 1; }
   .logo { width: 190px; max-width: 60vw; height: auto; display: block; margin: 0 auto 14px; }
