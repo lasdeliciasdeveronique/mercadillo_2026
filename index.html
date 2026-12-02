@@ -52,16 +52,6 @@
   .hero::before {
     content: ""; position: absolute; inset: 10px; border: 1px solid var(--oro-claro); border-radius: 22px; pointer-events: none;
   }
-  .hero-bg {
-    position: absolute; inset: -20px; z-index: 0; pointer-events: none;
-    background: url("macarons-rustico.jpg") center / cover no-repeat;
-    filter: blur(2px) saturate(1.05); opacity: .62;
-  }
-  .hero-bg::after {
-    content: ""; position: absolute; inset: 0;
-    background: radial-gradient(ellipse at 50% 40%, rgba(255,253,249,.05) 0%, rgba(251,246,238,.45) 75%);
-  }
-  .hero > *:not(.hero-bg) { position: relative; z-index: 1; }
   .logo { width: 190px; max-width: 60vw; height: auto; display: block; margin: 0 auto 14px; }
   h1 {
     font-family: "Pinyon Script", cursive; font-weight: 400; color: var(--rosa);
@@ -208,7 +198,6 @@
 </nav>
 
 <header class="hero">
-  <div class="hero-bg" aria-hidden="true"></div>
   <img class="logo" src="logo-v2.png" alt="Las Delicias de Véronique - Hecho con cariño">
   <h1 data-i18n="titulo">Mercado de Navidad</h1>
   <div class="subtitulo" data-i18n="subtitulo">Haz tu pedido ahora, recógelo más tarde</div>
