@@ -230,22 +230,14 @@
     <span class="precio-cat" data-i18n="pCajas">12,00 la caja</span>
     <img class="foto" src="caja-macarons.jpg" alt="Caja de macarons de varios sabores">
 
-    <div class="prod" data-nombre="Caja 7 macarons - Sabor 1" data-precio="12.00">
-      <div class="info"><div class="nombre" data-es="Sabor 1" data-fr="Parfum 1">Sabor 1</div><div class="precio">12,00</div></div>
+    <div class="prod" data-nombre="Caja 7 macarons - Caja base" data-precio="12.00" data-base="1">
+      <div class="info"><div class="nombre" data-es="Caja base · 1 de cada sabor" data-fr="Boîte de base · 1 de chaque parfum">Caja base · 1 de cada sabor</div><div class="precio">12,00</div></div>
       <div class="qty"><button type="button" class="menos" aria-label="Quitar">−</button><span class="cant">0</span><button type="button" class="mas" aria-label="Añadir">+</button></div>
     </div>
-    <div class="prod" data-nombre="Caja 7 macarons - Sabor 2" data-precio="12.00">
-      <div class="info"><div class="nombre" data-es="Sabor 2" data-fr="Parfum 2">Sabor 2</div><div class="precio">12,00</div></div>
-      <div class="qty"><button type="button" class="menos" aria-label="Quitar">−</button><span class="cant">0</span><button type="button" class="mas" aria-label="Añadir">+</button></div>
-    </div>
-    <div class="prod" data-nombre="Caja 7 macarons - Sabor 3" data-precio="12.00">
-      <div class="info"><div class="nombre" data-es="Sabor 3" data-fr="Parfum 3">Sabor 3</div><div class="precio">12,00</div></div>
-      <div class="qty"><button type="button" class="menos" aria-label="Quitar">−</button><span class="cant">0</span><button type="button" class="mas" aria-label="Añadir">+</button></div>
-    </div>
-    <div class="prod" data-nombre="Caja 7 macarons - Sabor 4" data-precio="12.00">
-      <div class="info"><div class="nombre" data-es="Sabor 4" data-fr="Parfum 4">Sabor 4</div><div class="precio">12,00</div></div>
-      <div class="qty"><button type="button" class="menos" aria-label="Quitar">−</button><span class="cant">0</span><button type="button" class="mas" aria-label="Añadir">+</button></div>
-    </div>
+    <h3 class="sub" data-i18n="hPersonal">Caja personalizada</h3>
+    <p class="desc" data-i18n="dPersonal">Elige 7 macarons, de 1 a 3 sabores</p>
+    <div id="cajasMac"></div>
+    <button type="button" class="btn-sec" id="addCajaMac" data-i18n="addCajaMac">+ Añadir una caja personalizada</button>
   </section>
 
   <section class="card" id="sec-macarons-bolsas">
@@ -358,6 +350,7 @@ const ANTELACION_DIAS = 3;
 
 const T = {
   es: {
+    cajaMacTit: "Caja personalizada", macarons: "macarons", addCajaMac: "+ Añadir una caja personalizada", hPersonal: "Caja personalizada", dPersonal: "Elige 7 macarons, de 1 a 3 sabores",
     cartaTit: "Carta de productos", cProducto: "Producto", cPrecio: "Precio", cMacCajas: "Caja de 7 macarons", cMacBolsas: "Bolsa de 3 macarons", cTrufas: "Bolsa de 6 trufas", cBombones: "Caja de 6 bombones", ver: "Ver", errCerrado: "Los pedidos están cerrados desde el 21 de diciembre.", errHora24: "El 24 de diciembre la recogida es solo hasta las 12:00.",
     hBombones: "Caja de 6 bombones", dBombones: "Elige el tipo de chocolate", pBombones: "10,00 la caja",
     cajaTit: "Bolsa", quitar: "Quitar", trufas: "trufas", addCaja: "+ Añadir una bolsa", dCajita6: "Elige de 1 a 3 sabores por caja (6 trufas)", errCaja: "Cada bolsa debe tener 6 trufas y entre 1 y 3 sabores.",
@@ -388,6 +381,7 @@ const T = {
     errHora: "Elige una hora de recogida."
   },
   fr: {
+    cajaMacTit: "Boîte personnalisée", macarons: "macarons", addCajaMac: "+ Ajouter une boîte personnalisée", hPersonal: "Boîte personnalisée", dPersonal: "Choisissez 7 macarons, de 1 à 3 parfums",
     cartaTit: "Carte des produits", cProducto: "Produit", cPrecio: "Prix", cMacCajas: "Boîte de 7 macarons", cMacBolsas: "Sachet de 3 macarons", cTrufas: "Sachet de 6 truffes", cBombones: "Boîtes de 6 bonbons", ver: "Voir", errCerrado: "Les commandes sont closes depuis le 21 décembre.", errHora24: "Le 24 décembre, le retrait se fait uniquement jusqu'à midi.",
     hBombones: "Boîte de 6 bonbons", dBombones: "Choisissez le type de chocolat", pBombones: "10,00 la boîte",
     cajaTit: "Sachet", quitar: "Retirer", trufas: "truffes", addCaja: "+ Ajouter un sachet", dCajita6: "Choisissez de 1 à 3 parfums par boîte (6 truffes)", errCaja: "Chaque sachet doit contenir 6 truffes et de 1 à 3 parfums.",
@@ -430,7 +424,7 @@ function aplicarIdioma(lang) {
   document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = T[lang][el.dataset.i18nPh]; });
   document.querySelectorAll(".nombre[data-es]").forEach(el => { el.textContent = el.dataset[lang]; });
   document.querySelectorAll(".idiomas button").forEach(b => b.classList.toggle("activo", b.dataset.lang === lang));
-  if (typeof renderCajas === "function" && typeof cajas !== "undefined") renderCajas();
+  if (typeof renderTodos === "function") renderTodos();
 }
 
 document.querySelectorAll(".idiomas button").forEach(b => b.addEventListener("click", () => aplicarIdioma(b.dataset.lang)));
@@ -460,7 +454,7 @@ function cambiar(f, delta) {
 }
 
 function calcularTotal() {
-  const total = filas.reduce((s, f) => s + parseFloat(f.dataset.precio) * cantidad(f), 0) + cajas.length * 5;
+  const total = filas.reduce((s, f) => s + parseFloat(f.dataset.precio) * cantidad(f), 0) + CONSTRUCTORES.reduce((s, cfg) => s + cfg.estado.length * cfg.precio, 0);
   document.getElementById("total").textContent = fmt(total);
   return total;
 }
@@ -491,11 +485,17 @@ function leerPedido() {
     return { producto: f.dataset.nombre, cantidad: c, precio: p, importe: Math.round(p * c * 100) / 100 };
   });
 
-  if (cajas.some(c => totalCaja(c) !== 6)) return error("errCaja");
   const detalle = [];
-  cajas.forEach((c, i) => {
-    lineas.push({ producto: "Bolsa de 6 trufas (" + (i + 1) + ")", cantidad: 1, precio: 5, importe: 5 });
-    c.forEach((n, k) => { if (n > 0) detalle.push({ caja: i + 1, sabor: SABORES_TRUFAS[k].es, cantidad: n }); });
+  for (const cfg of CONSTRUCTORES) {
+    if (cfg.estado.some(c => totalCaja(c) !== cfg.unidades)) return error("errCaja");
+    cfg.estado.forEach((c, i) => {
+      lineas.push({ producto: cfg.prefijo + " (" + (i + 1) + ")", cantidad: 1, precio: cfg.precio, importe: cfg.precio });
+      c.forEach((n, k) => { if (n > 0) detalle.push({ caja: cfg.nombreEs + " " + (i + 1), sabor: cfg.sabores[k].es, cantidad: n }); });
+    });
+  }
+  filas.filter(f => f.dataset.base).forEach(f => {
+    const q = cantidad(f);
+    if (q > 0) SABORES_MAC.forEach(s => detalle.push({ caja: "Caja base", sabor: s.es, cantidad: q }));
   });
   if (lineas.length === 0) return error("errProd");
   if (!nombre || !telefono || !email) return error("errDatos");
@@ -548,7 +548,7 @@ document.getElementById("btnEnviar").addEventListener("click", async () => {
 });
 
 
-// ===== CAJAS DE 6 TRUFAS (1 a 3 sabores por caja) =====
+// ===== CONSTRUCTORES: bolsas de 6 trufas y cajas personalizadas de 7 macarons (1 a 3 sabores) =====
 const SABORES_TRUFAS = [
   { es: "Chocolate negro y pistacho", fr: "Chocolat noir et pistache" },
   { es: "Chocolate negro con avellana entera", fr: "Chocolat noir et noisette entière" },
@@ -557,32 +557,46 @@ const SABORES_TRUFAS = [
   { es: "Chocolate con leche chispa", fr: "Chocolat au lait et pépites" },
   { es: "Chocolate blanco lotus", fr: "Chocolat blanc spéculoos" }
 ];
-let cajas = [];
+const SABORES_MAC = [
+  { es: "Pistacho", fr: "Pistache" },
+  { es: "Avellana", fr: "Noisette" },
+  { es: "Limón", fr: "Citron" },
+  { es: "Fresa", fr: "Fraise" },
+  { es: "Frambuesa", fr: "Framboise" },
+  { es: "Chocolate con leche", fr: "Chocolat au lait" },
+  { es: "Galleta Lotus", fr: "Spéculoos Lotus" }
+];
+const CONSTRUCTORES = [
+  { contId: "cajas", addId: "addCaja", sabores: SABORES_TRUFAS, unidades: 6, precio: 5, nombreEs: "Bolsa", prefijo: "Bolsa de 6 trufas",
+    etiqueta: () => t("cajaTit"), unidad: () => t("trufas"), estado: [] },
+  { contId: "cajasMac", addId: "addCajaMac", sabores: SABORES_MAC, unidades: 7, precio: 12, nombreEs: "Caja personalizada", prefijo: "Caja personalizada de 7 macarons",
+    etiqueta: () => t("cajaMacTit"), unidad: () => t("macarons"), estado: [] }
+];
 const totalCaja = c => c.reduce((a, b) => a + b, 0);
 const saboresDistintos = c => c.filter(n => n > 0).length;
 
-function renderCajas() {
-  const cont = document.getElementById("cajas");
+function renderConstructor(cfg) {
+  const cont = document.getElementById(cfg.contId);
   if (!cont) return;
   cont.innerHTML = "";
-  cajas.forEach((c, i) => {
+  cfg.estado.forEach((c, i) => {
     const tot = totalCaja(c);
     const box = document.createElement("div");
     box.className = "caja";
     const head = document.createElement("div");
     head.className = "caja-head";
     const titulo = document.createElement("span");
-    titulo.textContent = t("cajaTit") + " " + (i + 1) + " · " + tot + "/6 " + t("trufas");
+    titulo.textContent = cfg.etiqueta() + " " + (i + 1) + " · " + tot + "/" + cfg.unidades + " " + cfg.unidad();
     const quitarBtn = document.createElement("button");
     quitarBtn.type = "button";
     quitarBtn.className = "btn-x";
     quitarBtn.textContent = t("quitar");
-    quitarBtn.addEventListener("click", () => { cajas.splice(i, 1); renderCajas(); calcularTotal(); });
+    quitarBtn.addEventListener("click", () => { cfg.estado.splice(i, 1); renderConstructor(cfg); calcularTotal(); });
     head.appendChild(titulo);
     head.appendChild(quitarBtn);
     box.appendChild(head);
 
-    SABORES_TRUFAS.forEach((s, k) => {
+    cfg.sabores.forEach((s, k) => {
       const row = document.createElement("div");
       row.className = "sabor";
       const nombre = document.createElement("div");
@@ -596,11 +610,11 @@ function renderCajas() {
       num.textContent = c[k];
       const mas = document.createElement("button");
       mas.type = "button"; mas.className = "mas"; mas.textContent = "+";
-      const bloqueadoNuevoSabor = saboresDistintos(c) >= 3 && c[k] === 0;
-      mas.disabled = tot >= 6 || bloqueadoNuevoSabor;
+      const bloqueado = saboresDistintos(c) >= 3 && c[k] === 0;
+      mas.disabled = tot >= cfg.unidades || bloqueado;
       menos.disabled = c[k] === 0;
-      mas.addEventListener("click", () => { c[k]++; renderCajas(); calcularTotal(); });
-      menos.addEventListener("click", () => { c[k]--; renderCajas(); calcularTotal(); });
+      mas.addEventListener("click", () => { c[k]++; renderConstructor(cfg); calcularTotal(); });
+      menos.addEventListener("click", () => { c[k]--; renderConstructor(cfg); calcularTotal(); });
       qty.appendChild(menos); qty.appendChild(num); qty.appendChild(mas);
       row.appendChild(nombre); row.appendChild(qty);
       box.appendChild(row);
@@ -609,13 +623,17 @@ function renderCajas() {
   });
 }
 
-document.getElementById("addCaja").addEventListener("click", () => {
-  cajas.push([0, 0, 0, 0, 0, 0]);
-  renderCajas();
-  calcularTotal();
+function renderTodos() { CONSTRUCTORES.forEach(renderConstructor); }
+
+CONSTRUCTORES.forEach(cfg => {
+  document.getElementById(cfg.addId).addEventListener("click", () => {
+    cfg.estado.push(new Array(cfg.sabores.length).fill(0));
+    renderConstructor(cfg);
+    calcularTotal();
+  });
 });
 
-renderCajas();
+renderTodos();
 aplicarIdioma(idioma);
 </script>
 </body>
