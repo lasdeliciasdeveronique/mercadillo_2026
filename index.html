@@ -183,6 +183,10 @@
   .res-fila.res-total { font-weight: 700; font-size: 1.1rem; border-top: 1px dashed var(--oro); margin-top: 10px; padding-top: 10px; }
   .res-sub { padding-left: 14px; color: var(--gris); font-size: .92rem; }
   .res-txt { padding: 2px 0; }
+  .aviso-notas { font-size: .9rem; color: var(--gris); font-style: italic; margin: 6px 0 0; }
+  .aviso-notas a { color: var(--rosa-oscuro); }
+  .pie-legal { font-size: .85rem; color: var(--gris); margin-top: 10px; }
+  .pie-legal a { color: var(--rosa-oscuro); }
   #resumenBotones .btn { margin-top: 14px; }
   .exito {
     color: #245a33; background: #eef7ef; border: 1px solid #bcd9c0; border-radius: 14px; padding: 13px;
@@ -340,6 +344,8 @@
 
     <label for="notas" data-i18n="lNotas">Notas (opcional)</label>
     <textarea id="notas" data-i18n-ph="phNotas" placeholder="Alergias, aclaraciones, etc."></textarea>
+    <p class="aviso-notas" data-i18n="avisoNotas">No incluyas datos de salud. Si tienes una alergia, indica solo lo imprescindible.</p>
+    <p class="aviso-notas" data-i18n="privacidadForm">Tus datos (nombre, teléfono y correo) se usan solo para gestionar tu pedido y su recogida. <a href="privacidad.html">Más información sobre protección de datos</a></p>
 
     <div class="aviso" id="aviso"></div>
     <div class="exito" id="exito"></div>
@@ -359,6 +365,7 @@
 
 <footer>
   <img class="logo-pie" src="logo-v2.png" alt="Las Delicias de Véronique">
+  <p class="pie-legal"><a href="privacidad.html">Protección de datos · Protection des données</a></p>
 </footer>
 
 <script>
@@ -396,6 +403,7 @@ const T = {
     orientativo: "<strong>Fecha y hora orientativas.</strong> Las confirmaremos por teléfono o correo cuando recibamos tu pedido.",
     lNotas: "Notas (opcional)", phNotas: "Alergias, aclaraciones, etc.",
     enviar: "Revisar pedido", enviando: "Enviando...", enviado: "Pedido enviado", confirmar: "Confirmar y enviar", volver: "Modificar el pedido",
+    avisoNotas: "No incluyas datos de salud. Si tienes una alergia, indica solo lo imprescindible.", privacidadForm: "Tus datos (nombre, teléfono y correo) se usan solo para gestionar tu pedido y su recogida. <a href=\"privacidad.html\">Más información sobre protección de datos</a>", privacidadLink: "Más información sobre protección de datos",
     resTit: "Resumen de tu pedido", resContacto: "Datos de contacto", resNombre: "Nombre", resTel: "Teléfono", resCorreo: "Correo", resRecogida: "Recogida", resProductos: "Productos", resNotas: "Notas", resTotal: "Total",
     exito: "¡Gracias! Tu pedido está registrado. Te confirmaremos el lugar de recogida por teléfono o correo.",
     errConexion: "No se pudo enviar el pedido. Revisa tu conexión e inténtalo de nuevo.",
@@ -432,6 +440,7 @@ const T = {
     orientativo: "<strong>Date et heure indicatives.</strong> Nous les confirmerons par téléphone ou par e-mail dès réception de votre commande.",
     lNotas: "Remarques (facultatif)", phNotas: "Allergies, précisions, etc.",
     enviar: "Vérifier la commande", enviando: "Envoi en cours...", enviado: "Commande envoyée", confirmar: "Confirmer et envoyer", volver: "Modifier la commande",
+    avisoNotas: "N'indiquez pas de données de santé. En cas d'allergie, indiquez seulement l'essentiel.", privacidadForm: "Vos données (nom, téléphone et e-mail) servent uniquement à gérer votre commande et son retrait. <a href=\"privacidad.html\">Plus d'informations sur la protection des données</a>", privacidadLink: "Plus d'informations sur la protection des données",
     resTit: "Récapitulatif de votre commande", resContacto: "Coordonnées", resNombre: "Nom", resTel: "Téléphone", resCorreo: "E-mail", resRecogida: "Retrait", resProductos: "Produits", resNotas: "Remarques", resTotal: "Total",
     exito: "Merci ! Votre commande est enregistrée. Nous vous confirmerons le lieu de retrait par téléphone ou par e-mail.",
     errConexion: "La commande n'a pas pu être envoyée. Vérifiez votre connexion et réessayez.",
