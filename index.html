@@ -247,10 +247,12 @@
 
   <section class="card" id="sec-macarons-bolsas">
     <h2 data-i18n="hBolsas3">Bolsa de 3 macarons</h2>
-    <p class="desc" data-i18n="dBolsas3">Elige de 1 a 3 sabores entre los 7 disponibles</p>
+    <p class="desc" data-i18n="dCajas">Sabores: pistacho, avellana, limón, fresa, frambuesa, chocolate con leche y galleta Lotus</p>
     <span class="precio-cat" data-i18n="pBolsas3">5,00 la bolsa</span>
     <img class="foto" src="bolsa-macarons.jpg" alt="Bolsa de 3 macarons">
 
+    <h3 class="sub" data-i18n="hBolsaPersonal">Bolsa personalizada</h3>
+    <p class="desc" data-i18n="dBolsaPersonal">Elige de 1 a 3 sabores entre los 7 disponibles</p>
     <div id="bolsasMac"></div>
     <button type="button" class="btn-sec" id="addBolsaMac" data-i18n="addBolsaMac">+ Añadir una bolsa</button>
     <h3 class="sub" data-i18n="hBolsaSL">Bolsa sin lactosa</h3>
@@ -349,6 +351,7 @@ const ANTELACION_DIAS = 3;
 
 const T = {
   es: {
+    hBolsaPersonal: "Bolsa personalizada", dBolsaPersonal: "Elige de 1 a 3 sabores entre los 7 disponibles",
     cajaSLTit: "Caja sin lactosa", bolsaSLTit: "Bolsa sin lactosa", hCajaSL: "Caja sin lactosa", hBolsaSL: "Bolsa sin lactosa", dSL: "Elige entre fresa, frambuesa y limón", addCajaSL: "+ Añadir una caja sin lactosa", addBolsaSL: "+ Añadir una bolsa sin lactosa",
     addBolsaMac: "+ Añadir una bolsa",
     uno: "Uno de cada sabor",
@@ -383,6 +386,7 @@ const T = {
     errHora: "Elige una hora de recogida."
   },
   fr: {
+    hBolsaPersonal: "Sachet personnalisé", dBolsaPersonal: "Choisissez de 1 à 3 parfums parmi les 7 disponibles",
     cajaSLTit: "Boîte sans lactose", bolsaSLTit: "Sachet sans lactose", hCajaSL: "Boîte sans lactose", hBolsaSL: "Sachet sans lactose", dSL: "Choisissez parmi fraise, framboise et citron", addCajaSL: "+ Ajouter une boîte sans lactose", addBolsaSL: "+ Ajouter un sachet sans lactose",
     addBolsaMac: "+ Ajouter un sachet",
     uno: "Un de chaque parfum",
