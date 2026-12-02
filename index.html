@@ -106,6 +106,13 @@
     box-shadow: 0 2px 8px rgba(184,152,90,.3);
   }
   .card h3.sub { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.22rem; font-weight: 700; color: var(--rosa-oscuro); text-align: center; margin: 14px 0 6px; }
+  .caja { border: 1px solid var(--oro-claro); border-radius: 16px; padding: 12px 14px; margin: 12px 0; background: #fffdf8; }
+  .caja-head { display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--rosa-oscuro); margin-bottom: 4px; }
+  .caja .sabor { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px dashed rgba(184,152,90,.4); }
+  .caja .sabor .nombre-s { flex: 1; font-size: 1rem; }
+  .caja .qty button:disabled { opacity: .3; cursor: default; }
+  .btn-x { background: none; border: none; color: var(--gris); cursor: pointer; font: inherit; text-decoration: underline; }
+  .btn-sec { display: block; width: 100%; margin: 6px 0 10px; padding: 11px; background: transparent; border: 1px dashed var(--oro); border-radius: 12px; color: var(--rosa-oscuro); font: inherit; font-weight: 700; cursor: pointer; }
   .foto {
     width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block;
     border-radius: 16px; border: 3px solid #fff; box-shadow: 0 6px 16px rgba(60,40,30,.15);
@@ -277,30 +284,9 @@
 
     <h3 class="sub" data-i18n="hCajita6">Cajita de 6 trufas</h3>
     <span class="precio-cat" data-i18n="pCajita6">10,00 la cajita</span>
-    <div class="prod" data-nombre="Cajita 6 trufas - Chocolate negro y pistacho" data-precio="10.00">
-      <div class="info"><div class="nombre" data-es="Chocolate negro y pistacho" data-fr="Chocolat noir et pistache">Chocolate negro y pistacho</div><div class="precio">10,00</div></div>
-      <div class="qty"><button type="button" class="menos" aria-label="Quitar">−</button><span class="cant">0</span><button type="button" class="mas" aria-label="Añadir">+</button></div>
-    </div>
-    <div class="prod" data-nombre="Cajita 6 trufas - Chocolate negro con avellana entera" data-precio="10.00">
-      <div class="info"><div class="nombre" data-es="Chocolate negro con avellana entera" data-fr="Chocolat noir et noisette entière">Chocolate negro con avellana entera</div><div class="precio">10,00</div></div>
-      <div class="qty"><button type="button" class="menos" aria-label="Quitar">−</button><span class="cant">0</span><button type="button" class="mas" aria-label="Añadir">+</button></div>
-    </div>
-    <div class="prod" data-nombre="Cajita 6 trufas - Chocolate con leche y pistacho" data-precio="10.00">
-      <div class="info"><div class="nombre" data-es="Chocolate con leche y pistacho" data-fr="Chocolat au lait et pistache">Chocolate con leche y pistacho</div><div class="precio">10,00</div></div>
-      <div class="qty"><button type="button" class="menos" aria-label="Quitar">−</button><span class="cant">0</span><button type="button" class="mas" aria-label="Añadir">+</button></div>
-    </div>
-    <div class="prod" data-nombre="Cajita 6 trufas - Chocolate con leche y avellana" data-precio="10.00">
-      <div class="info"><div class="nombre" data-es="Chocolate con leche y avellana" data-fr="Chocolat au lait et noisette">Chocolate con leche y avellana</div><div class="precio">10,00</div></div>
-      <div class="qty"><button type="button" class="menos" aria-label="Quitar">−</button><span class="cant">0</span><button type="button" class="mas" aria-label="Añadir">+</button></div>
-    </div>
-    <div class="prod" data-nombre="Cajita 6 trufas - Chocolate con leche chispa" data-precio="10.00">
-      <div class="info"><div class="nombre" data-es="Chocolate con leche chispa" data-fr="Chocolat au lait et pépites">Chocolate con leche chispa</div><div class="precio">10,00</div></div>
-      <div class="qty"><button type="button" class="menos" aria-label="Quitar">−</button><span class="cant">0</span><button type="button" class="mas" aria-label="Añadir">+</button></div>
-    </div>
-    <div class="prod" data-nombre="Cajita 6 trufas - Chocolate blanco lotus" data-precio="10.00">
-      <div class="info"><div class="nombre" data-es="Chocolate blanco lotus" data-fr="Chocolat blanc spéculoos">Chocolate blanco lotus</div><div class="precio">10,00</div></div>
-      <div class="qty"><button type="button" class="menos" aria-label="Quitar">−</button><span class="cant">0</span><button type="button" class="mas" aria-label="Añadir">+</button></div>
-    </div>
+    <p class="desc" data-i18n="dCajita6">Elige de 1 a 3 sabores por caja (6 trufas)</p>
+    <div id="cajas"></div>
+    <button type="button" class="btn-sec" id="addCaja" data-i18n="addCaja">+ Añadir una caja</button>
   </section>
 
   <div class="total"><span data-i18n="total">Total</span><span id="total">0,00</span></div>
@@ -363,6 +349,7 @@ const ANTELACION_DIAS = 3;
 
 const T = {
   es: {
+    cajaTit: "Caja", quitar: "Quitar", trufas: "trufas", addCaja: "+ Añadir una caja", dCajita6: "Elige de 1 a 3 sabores por caja (6 trufas)", errCaja: "Cada caja debe tener 6 trufas y entre 1 y 3 sabores.",
     hTrufas: "Trufas", dTrufas: "Elige tu variante", hBolsa7: "Bolsa de 7 trufas", pBolsa7: "5,00 la bolsa", hCajita6: "Cajita de 6 trufas", pCajita6: "10,00 la cajita",
     titulo: "Mercado de Navidad",
     subtitulo: "Haz tu pedido ahora, recógelo más tarde",
@@ -390,6 +377,7 @@ const T = {
     errHora: "Elige una hora de recogida."
   },
   fr: {
+    cajaTit: "Boîte", quitar: "Retirer", trufas: "truffes", addCaja: "+ Ajouter une boîte", dCajita6: "Choisissez de 1 à 3 parfums par boîte (6 truffes)", errCaja: "Chaque boîte doit contenir 6 truffes et de 1 à 3 parfums.",
     hTrufas: "Truffes", dTrufas: "Choisissez votre variante", hBolsa7: "Sachet de 7 truffes", pBolsa7: "5,00 le sachet", hCajita6: "Petite boîte de 6 truffes", pCajita6: "10,00 la petite boîte",
     titulo: "Marché de Noël",
     subtitulo: "Commandez maintenant, récupérez plus tard",
@@ -429,6 +417,7 @@ function aplicarIdioma(lang) {
   document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = T[lang][el.dataset.i18nPh]; });
   document.querySelectorAll(".nombre[data-es]").forEach(el => { el.textContent = el.dataset[lang]; });
   document.querySelectorAll(".idiomas button").forEach(b => b.classList.toggle("activo", b.dataset.lang === lang));
+  if (typeof renderCajas === "function" && typeof cajas !== "undefined") renderCajas();
 }
 
 document.querySelectorAll(".idiomas button").forEach(b => b.addEventListener("click", () => aplicarIdioma(b.dataset.lang)));
@@ -450,7 +439,7 @@ function cambiar(f, delta) {
 }
 
 function calcularTotal() {
-  const total = filas.reduce((s, f) => s + parseFloat(f.dataset.precio) * cantidad(f), 0);
+  const total = filas.reduce((s, f) => s + parseFloat(f.dataset.precio) * cantidad(f), 0) + cajas.length * 10;
   document.getElementById("total").textContent = fmt(total);
   return total;
 }
@@ -480,6 +469,12 @@ function leerPedido() {
     return { producto: f.dataset.nombre, cantidad: c, precio: p, importe: Math.round(p * c * 100) / 100 };
   });
 
+  if (cajas.some(c => totalCaja(c) !== 6)) return error("errCaja");
+  const detalle = [];
+  cajas.forEach((c, i) => {
+    lineas.push({ producto: "Cajita 6 trufas (Caja " + (i + 1) + ")", cantidad: 1, precio: 10, importe: 10 });
+    c.forEach((n, k) => { if (n > 0) detalle.push({ caja: i + 1, sabor: SABORES_TRUFAS[k].es, cantidad: n }); });
+  });
   if (lineas.length === 0) return error("errProd");
   if (!nombre || !telefono || !email) return error("errDatos");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return error("errEmail");
@@ -495,6 +490,7 @@ function leerPedido() {
     email,
     recogida: fechaLegible + " · " + hora,
     lineas,
+    detalle,
     total: Math.round(calcularTotal() * 100) / 100,
     notas
   };
@@ -528,6 +524,75 @@ document.getElementById("btnEnviar").addEventListener("click", async () => {
   }
 });
 
+
+// ===== CAJAS DE 6 TRUFAS (1 a 3 sabores por caja) =====
+const SABORES_TRUFAS = [
+  { es: "Chocolate negro y pistacho", fr: "Chocolat noir et pistache" },
+  { es: "Chocolate negro con avellana entera", fr: "Chocolat noir et noisette entière" },
+  { es: "Chocolate con leche y pistacho", fr: "Chocolat au lait et pistache" },
+  { es: "Chocolate con leche y avellana", fr: "Chocolat au lait et noisette" },
+  { es: "Chocolate con leche chispa", fr: "Chocolat au lait et pépites" },
+  { es: "Chocolate blanco lotus", fr: "Chocolat blanc spéculoos" }
+];
+let cajas = [];
+const totalCaja = c => c.reduce((a, b) => a + b, 0);
+const saboresDistintos = c => c.filter(n => n > 0).length;
+
+function renderCajas() {
+  const cont = document.getElementById("cajas");
+  if (!cont) return;
+  cont.innerHTML = "";
+  cajas.forEach((c, i) => {
+    const tot = totalCaja(c);
+    const box = document.createElement("div");
+    box.className = "caja";
+    const head = document.createElement("div");
+    head.className = "caja-head";
+    const titulo = document.createElement("span");
+    titulo.textContent = t("cajaTit") + " " + (i + 1) + " · " + tot + "/6 " + t("trufas");
+    const quitarBtn = document.createElement("button");
+    quitarBtn.type = "button";
+    quitarBtn.className = "btn-x";
+    quitarBtn.textContent = t("quitar");
+    quitarBtn.addEventListener("click", () => { cajas.splice(i, 1); renderCajas(); calcularTotal(); });
+    head.appendChild(titulo);
+    head.appendChild(quitarBtn);
+    box.appendChild(head);
+
+    SABORES_TRUFAS.forEach((s, k) => {
+      const row = document.createElement("div");
+      row.className = "sabor";
+      const nombre = document.createElement("div");
+      nombre.className = "nombre-s";
+      nombre.textContent = s[idioma];
+      const qty = document.createElement("div");
+      qty.className = "qty";
+      const menos = document.createElement("button");
+      menos.type = "button"; menos.className = "menos"; menos.textContent = "−";
+      const num = document.createElement("span");
+      num.textContent = c[k];
+      const mas = document.createElement("button");
+      mas.type = "button"; mas.className = "mas"; mas.textContent = "+";
+      const bloqueadoNuevoSabor = saboresDistintos(c) >= 3 && c[k] === 0;
+      mas.disabled = tot >= 6 || bloqueadoNuevoSabor;
+      menos.disabled = c[k] === 0;
+      mas.addEventListener("click", () => { c[k]++; renderCajas(); calcularTotal(); });
+      menos.addEventListener("click", () => { c[k]--; renderCajas(); calcularTotal(); });
+      qty.appendChild(menos); qty.appendChild(num); qty.appendChild(mas);
+      row.appendChild(nombre); row.appendChild(qty);
+      box.appendChild(row);
+    });
+    cont.appendChild(box);
+  });
+}
+
+document.getElementById("addCaja").addEventListener("click", () => {
+  cajas.push([0, 0, 0, 0, 0, 0]);
+  renderCajas();
+  calcularTotal();
+});
+
+renderCajas();
 aplicarIdioma(idioma);
 </script>
 </body>
