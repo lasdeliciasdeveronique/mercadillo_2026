@@ -134,6 +134,7 @@
   .prod:first-of-type { border-top: none; }
   .prod .info { flex: 1; }
   .prod .nombre { font-weight: 700; font-size: 1.08rem; }
+  .sub-prod { font-size: .9rem; color: var(--gris); font-style: italic; }
   .prod .precio { color: var(--gris); font-size: .92rem; }
   .qty { display: flex; align-items: center; gap: 10px; }
   .qty button {
@@ -231,7 +232,7 @@
     <img class="foto" src="caja-macarons.jpg" alt="Caja de macarons de varios sabores">
 
     <div class="prod" data-nombre="Caja 7 macarons - Caja degustación" data-precio="12.00" data-base="1">
-      <div class="info"><div class="nombre" data-es="Caja degustación · 1 de cada sabor" data-fr="Boîte dégustation · 1 de chaque parfum">Caja degustación · 1 de cada sabor</div><div class="precio">12,00</div></div>
+      <div class="info"><div class="nombre" data-es="Caja degustación" data-fr="Boîte dégustation">Caja degustación</div><div class="sub-prod" data-i18n="uno">Uno de cada sabor</div><div class="precio">12,00</div></div>
       <div class="qty"><button type="button" class="menos" aria-label="Quitar">−</button><span class="cant">0</span><button type="button" class="mas" aria-label="Añadir">+</button></div>
     </div>
     <h3 class="sub" data-i18n="hPersonal">Caja personalizada</h3>
@@ -350,6 +351,7 @@ const ANTELACION_DIAS = 3;
 
 const T = {
   es: {
+    uno: "Uno de cada sabor",
     cajaMacTit: "Caja personalizada", macarons: "macarons", addCajaMac: "+ Añadir una caja personalizada", hPersonal: "Caja personalizada", dPersonal: "Elige 7 macarons, de 1 a 3 sabores",
     cartaTit: "Carta de productos", cProducto: "Producto", cPrecio: "Precio", cMacCajas: "Caja de 7 macarons", cMacBolsas: "Bolsa de 3 macarons", cTrufas: "Bolsa de 6 trufas", cBombones: "Caja de 6 bombones", ver: "Ver", errCerrado: "Los pedidos están cerrados desde el 21 de diciembre.", errHora24: "El 24 de diciembre la recogida es solo hasta las 12:00.",
     hBombones: "Caja de 6 bombones", dBombones: "Elige el tipo de chocolate", pBombones: "10,00 la caja",
@@ -381,6 +383,7 @@ const T = {
     errHora: "Elige una hora de recogida."
   },
   fr: {
+    uno: "Un de chaque parfum",
     cajaMacTit: "Boîte personnalisée", macarons: "macarons", addCajaMac: "+ Ajouter une boîte personnalisée", hPersonal: "Boîte personnalisée", dPersonal: "Choisissez 7 macarons, de 1 à 3 parfums",
     cartaTit: "Carte des produits", cProducto: "Produit", cPrecio: "Prix", cMacCajas: "Boîte de 7 macarons", cMacBolsas: "Sachet de 3 macarons", cTrufas: "Sachet de 6 truffes", cBombones: "Boîtes de 6 bonbons", ver: "Voir", errCerrado: "Les commandes sont closes depuis le 21 décembre.", errHora24: "Le 24 décembre, le retrait se fait uniquement jusqu'à midi.",
     hBombones: "Boîte de 6 bonbons", dBombones: "Choisissez le type de chocolat", pBombones: "10,00 la boîte",
