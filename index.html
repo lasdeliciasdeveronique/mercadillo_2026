@@ -177,6 +177,13 @@
   }
   .btn:disabled { opacity: .6; cursor: default; }
   .aviso { color: #9b1c1c; font-size: .96rem; margin-top: 12px; min-height: 1.2em; font-weight: 700; }
+  .resumen { margin-top: 18px; background: #fffdf8; border: 1px solid var(--oro); border-radius: 16px; padding: 14px 18px 10px; }
+  .res-h { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.08rem; font-weight: 700; color: var(--rosa-oscuro); margin: 14px 0 4px; border-bottom: 1px solid rgba(184,152,90,.4); padding-bottom: 3px; }
+  .res-fila { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+  .res-fila.res-total { font-weight: 700; font-size: 1.1rem; border-top: 1px dashed var(--oro); margin-top: 10px; padding-top: 10px; }
+  .res-sub { padding-left: 14px; color: var(--gris); font-size: .92rem; }
+  .res-txt { padding: 2px 0; }
+  #resumenBotones .btn { margin-top: 14px; }
   .exito {
     color: #245a33; background: #eef7ef; border: 1px solid #bcd9c0; border-radius: 14px; padding: 13px;
     margin-top: 12px; font-weight: 700; display: none;
@@ -337,7 +344,16 @@
     <div class="aviso" id="aviso"></div>
     <div class="exito" id="exito"></div>
 
-    <button class="btn" id="btnEnviar" type="button" data-i18n="enviar">Enviar pedido</button>
+    <div class="resumen" id="resumen" style="display:none">
+      <h3 class="sub" data-i18n="resTit">Resumen de tu pedido</h3>
+      <div id="resumenCuerpo"></div>
+    </div>
+    <div id="resumenBotones" style="display:none">
+      <button class="btn" id="btnConfirmar" type="button" data-i18n="confirmar">Confirmar y enviar</button>
+      <button class="btn-sec" id="btnVolver" type="button" data-i18n="volver">Modificar el pedido</button>
+    </div>
+
+    <button class="btn" id="btnEnviar" type="button" data-i18n="enviar">Revisar pedido</button>
   </section>
 </main>
 
@@ -350,6 +366,8 @@
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw7Z29-0g6foUY4IXehFX3hhsVRMJKn1Vpff-dZyj4KLo3bylhJGM-mtsFo2hSwOaP2UA/exec";
 const ANTELACION_DIAS = 3;
 // =========================
+
+let pendingDatos = null; // pedido revisado, pendiente de confirmar
 
 const T = {
   es: {
@@ -377,7 +395,8 @@ const T = {
     lHora: "Hora de recogida *", horaElige: "Elige una hora",
     orientativo: "<strong>Fecha y hora orientativas.</strong> Las confirmaremos por teléfono o correo cuando recibamos tu pedido.",
     lNotas: "Notas (opcional)", phNotas: "Alergias, aclaraciones, etc.",
-    enviar: "Enviar pedido", enviando: "Enviando...", enviado: "Pedido enviado",
+    enviar: "Revisar pedido", enviando: "Enviando...", enviado: "Pedido enviado", confirmar: "Confirmar y enviar", volver: "Modificar el pedido",
+    resTit: "Resumen de tu pedido", resContacto: "Datos de contacto", resNombre: "Nombre", resTel: "Teléfono", resCorreo: "Correo", resRecogida: "Recogida", resProductos: "Productos", resNotas: "Notas", resTotal: "Total",
     exito: "¡Gracias! Tu pedido está registrado. Te confirmaremos el lugar de recogida por teléfono o correo.",
     errConexion: "No se pudo enviar el pedido. Revisa tu conexión e inténtalo de nuevo.",
     errProd: "Añade al menos un producto.",
@@ -412,7 +431,8 @@ const T = {
     lHora: "Heure de retrait *", horaElige: "Choisissez une heure",
     orientativo: "<strong>Date et heure indicatives.</strong> Nous les confirmerons par téléphone ou par e-mail dès réception de votre commande.",
     lNotas: "Remarques (facultatif)", phNotas: "Allergies, précisions, etc.",
-    enviar: "Envoyer la commande", enviando: "Envoi en cours...", enviado: "Commande envoyée",
+    enviar: "Vérifier la commande", enviando: "Envoi en cours...", enviado: "Commande envoyée", confirmar: "Confirmer et envoyer", volver: "Modifier la commande",
+    resTit: "Récapitulatif de votre commande", resContacto: "Coordonnées", resNombre: "Nom", resTel: "Téléphone", resCorreo: "E-mail", resRecogida: "Retrait", resProductos: "Produits", resNotas: "Remarques", resTotal: "Total",
     exito: "Merci ! Votre commande est enregistrée. Nous vous confirmerons le lieu de retrait par téléphone ou par e-mail.",
     errConexion: "La commande n'a pas pu être envoyée. Vérifiez votre connexion et réessayez.",
     errProd: "Ajoutez au moins un produit.",
@@ -436,6 +456,7 @@ function aplicarIdioma(lang) {
   document.querySelectorAll(".nombre[data-es]").forEach(el => { el.textContent = el.dataset[lang]; });
   document.querySelectorAll(".idiomas button").forEach(b => b.classList.toggle("activo", b.dataset.lang === lang));
   if (typeof renderTodos === "function") renderTodos();
+  if (pendingDatos) renderResumen(); // el resumen se muestra en el idioma elegido
 }
 
 document.querySelectorAll(".idiomas button").forEach(b => b.addEventListener("click", () => aplicarIdioma(b.dataset.lang)));
@@ -464,9 +485,14 @@ function cambiar(f, delta) {
   calcularTotal();
 }
 
+function totalPedido() {
+  return filas.reduce((s, f) => s + parseFloat(f.dataset.precio) * cantidad(f), 0) + CONSTRUCTORES.reduce((s, cfg) => s + cfg.estado.length * cfg.precio, 0);
+}
+
 function calcularTotal() {
-  const total = filas.reduce((s, f) => s + parseFloat(f.dataset.precio) * cantidad(f), 0) + CONSTRUCTORES.reduce((s, cfg) => s + cfg.estado.length * cfg.precio, 0);
+  const total = totalPedido();
   document.getElementById("total").textContent = fmt(total);
+  cerrarResumen(); // cualquier cambio en el pedido obliga a revisarlo de nuevo
   return total;
 }
 
@@ -530,15 +556,79 @@ function leerPedido() {
   };
 }
 
-document.getElementById("btnEnviar").addEventListener("click", async () => {
+// ===== RESUMEN ANTES DE ENVIAR =====
+function nombreCaja(cfg, i) {
+  return (idioma === "fr" ? cfg.prefijoFr : cfg.prefijo) + " (" + (i + 1) + ")";
+}
+
+function renderResumen() {
+  const cont = document.getElementById("resumenCuerpo");
+  cont.innerHTML = "";
+  const texto = (tag, cls, txt) => { const el = document.createElement(tag); if (cls) el.className = cls; el.textContent = txt; cont.appendChild(el); };
+  const fila = (izq, der, cls) => {
+    const r = document.createElement("div"); r.className = "res-fila" + (cls ? " " + cls : "");
+    const a = document.createElement("span"); a.textContent = izq;
+    const b = document.createElement("span"); b.textContent = der;
+    r.appendChild(a); r.appendChild(b); cont.appendChild(r);
+  };
+
+  texto("h4", "res-h", t("resContacto"));
+  fila(t("resNombre"), document.getElementById("nombre").value.trim());
+  fila(t("resTel"), document.getElementById("telefono").value.trim());
+  fila(t("resCorreo"), document.getElementById("email").value.trim());
+
+  texto("h4", "res-h", t("resRecogida"));
+  const fechaLegible = new Date(fechaInput.value + "T12:00:00").toLocaleDateString(idioma === "fr" ? "fr-BE" : "es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  texto("div", "res-txt", fechaLegible + " · " + document.getElementById("hora").value);
+
+  texto("h4", "res-h", t("resProductos"));
+  filas.forEach(f => {
+    const c = cantidad(f);
+    if (c > 0) fila(c + " × " + f.querySelector(".nombre").textContent, fmt(Math.round(parseFloat(f.dataset.precio) * c * 100) / 100));
+  });
+  CONSTRUCTORES.forEach(cfg => cfg.estado.forEach((c, i) => {
+    fila(nombreCaja(cfg, i), fmt(cfg.precio));
+    c.forEach((n, k) => { if (n > 0) texto("div", "res-sub", n + " × " + cfg.sabores[k][idioma]); });
+  }));
+
+  const notas = document.getElementById("notas").value.trim();
+  if (notas) { texto("h4", "res-h", t("resNotas")); texto("div", "res-txt", notas); }
+
+  fila(t("resTotal"), fmt(totalPedido()), "res-total");
+}
+
+function cerrarResumen() {
+  if (!pendingDatos) return;
+  pendingDatos = null;
+  document.getElementById("resumen").style.display = "none";
+  document.getElementById("resumenBotones").style.display = "none";
+  document.getElementById("btnEnviar").style.display = "block";
+}
+
+document.getElementById("btnEnviar").addEventListener("click", () => {
   const datos = leerPedido();
   if (!datos) return;
+  pendingDatos = datos;
+  document.getElementById("exito").style.display = "none";
+  renderResumen();
+  document.getElementById("resumen").style.display = "block";
+  document.getElementById("resumenBotones").style.display = "block";
+  document.getElementById("btnEnviar").style.display = "none";
+  document.getElementById("resumen").scrollIntoView({ behavior: "smooth", block: "start" });
+});
 
-  const boton = document.getElementById("btnEnviar");
+document.getElementById("btnVolver").addEventListener("click", cerrarResumen);
+
+document.getElementById("btnConfirmar").addEventListener("click", async () => {
+  const datos = pendingDatos;
+  if (!datos) return;
+
+  const boton = document.getElementById("btnConfirmar");
+  const volver = document.getElementById("btnVolver");
   const exito = document.getElementById("exito");
   boton.disabled = true;
+  volver.disabled = true;
   boton.textContent = t("enviando");
-  exito.style.display = "none";
 
   try {
     // mode "no-cors": la respuesta no es legible, pero los datos llegan a la hoja.
@@ -548,14 +638,27 @@ document.getElementById("btnEnviar").addEventListener("click", async () => {
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(datos)
     });
+    pendingDatos = null;
+    document.getElementById("resumen").style.display = "none";
+    document.getElementById("resumenBotones").style.display = "none";
     exito.textContent = t("exito");
     exito.style.display = "block";
-    boton.textContent = t("enviado");
+    const enviar = document.getElementById("btnEnviar");
+    enviar.style.display = "block";
+    enviar.disabled = true;
+    enviar.textContent = t("enviado");
   } catch (err) {
     error("errConexion");
     boton.disabled = false;
-    boton.textContent = t("enviar");
+    volver.disabled = false;
+    boton.textContent = t("confirmar");
   }
+});
+
+// Si cambia algo del pedido o de los datos mientras se revisa, el resumen se cierra para no mostrar datos antiguos.
+["nombre", "telefono", "email", "fecha", "hora", "notas"].forEach(id => {
+  document.getElementById(id).addEventListener("input", cerrarResumen);
+  document.getElementById(id).addEventListener("change", cerrarResumen);
 });
 
 
@@ -583,15 +686,15 @@ const SABORES_SL = [
   { es: "Limón", fr: "Citron" }
 ];
 const CONSTRUCTORES = [
-  { contId: "cajas", addId: "addCaja", sabores: SABORES_TRUFAS, unidades: 6, precio: 5, nombreEs: "Bolsa", prefijo: "Bolsa de 6 trufas",
+  { contId: "cajas", addId: "addCaja", sabores: SABORES_TRUFAS, unidades: 6, precio: 5, nombreEs: "Bolsa", prefijo: "Bolsa de 6 trufas", prefijoFr: "Sachet de 6 truffes",
     etiqueta: () => t("cajaTit"), unidad: () => t("trufas"), estado: [] },
-  { contId: "cajasMac", addId: "addCajaMac", sabores: SABORES_MAC, unidades: 7, precio: 12, nombreEs: "Caja personalizada", prefijo: "Caja personalizada de 7 macarons",
+  { contId: "cajasMac", addId: "addCajaMac", sabores: SABORES_MAC, unidades: 7, precio: 12, nombreEs: "Caja personalizada", prefijo: "Caja personalizada de 7 macarons", prefijoFr: "Boîte personnalisée de 7 macarons",
     etiqueta: () => t("cajaMacTit"), unidad: () => t("macarons"), estado: [] },
-  { contId: "bolsasMac", addId: "addBolsaMac", sabores: SABORES_MAC, unidades: 3, precio: 5, nombreEs: "Bolsa de 3 macarons", prefijo: "Bolsa de 3 macarons",
+  { contId: "bolsasMac", addId: "addBolsaMac", sabores: SABORES_MAC, unidades: 3, precio: 5, nombreEs: "Bolsa de 3 macarons", prefijo: "Bolsa de 3 macarons", prefijoFr: "Sachet de 3 macarons",
     etiqueta: () => t("cajaTit"), unidad: () => t("macarons"), estado: [] },
-  { contId: "cajasMacSL", addId: "addCajaMacSL", sabores: SABORES_SL, unidades: 7, precio: 12, nombreEs: "Caja sin lactosa", prefijo: "Caja sin lactosa de 7 macarons",
+  { contId: "cajasMacSL", addId: "addCajaMacSL", sabores: SABORES_SL, unidades: 7, precio: 12, nombreEs: "Caja sin lactosa", prefijo: "Caja sin lactosa de 7 macarons", prefijoFr: "Boîte sans lactose de 7 macarons",
     etiqueta: () => t("cajaSLTit"), unidad: () => t("macarons"), estado: [] },
-  { contId: "bolsasMacSL", addId: "addBolsaMacSL", sabores: SABORES_SL, unidades: 3, precio: 5, nombreEs: "Bolsa sin lactosa de 3 macarons", prefijo: "Bolsa sin lactosa de 3 macarons",
+  { contId: "bolsasMacSL", addId: "addBolsaMacSL", sabores: SABORES_SL, unidades: 3, precio: 5, nombreEs: "Bolsa sin lactosa de 3 macarons", prefijo: "Bolsa sin lactosa de 3 macarons", prefijoFr: "Sachet sans lactose de 3 macarons",
     etiqueta: () => t("bolsaSLTit"), unidad: () => t("macarons"), estado: [] }
 ];
 const totalCaja = c => c.reduce((a, b) => a + b, 0);
