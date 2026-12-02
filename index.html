@@ -105,6 +105,7 @@
     border-radius: 999px; padding: 3px 16px; font-size: .98rem; font-weight: 700; letter-spacing: .03em;
     box-shadow: 0 2px 8px rgba(184,152,90,.3);
   }
+  .card h3.sub { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.22rem; font-weight: 700; color: var(--rosa-oscuro); text-align: center; margin: 14px 0 6px; }
   .foto {
     width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block;
     border-radius: 16px; border: 3px solid #fff; box-shadow: 0 6px 16px rgba(60,40,30,.15);
@@ -243,25 +244,61 @@
   </section>
 
   <section class="card">
-    <h2 data-i18n="hBolsas7">Bolsas de 7 trufas</h2>
-    <p class="desc" data-i18n="dBolsas7">Bolsa de 7 trufas</p>
-    <span class="precio-cat" data-i18n="pBolsas7">5,00 la bolsa</span>
-    <img class="foto" src="trufas-pistacho.jpg" alt="Trufas de chocolate con pistacho">
+    <h2 data-i18n="hTrufas">Trufas</h2>
+    <p class="desc" data-i18n="dTrufas">Elige tu variante</p>
+    <img class="foto" src="trufas-chocolate.jpg" alt="Trufas de chocolate variadas">
 
-    <div class="prod" data-nombre="Bolsa 7 trufas" data-precio="5.00">
-      <div class="info"><div class="nombre" data-es="Bolsa de 7 trufas" data-fr="Sachet de 7 truffes">Bolsa de 7 trufas</div><div class="precio">5,00</div></div>
+    <h3 class="sub" data-i18n="hBolsa7">Bolsa de 7 trufas</h3>
+    <span class="precio-cat" data-i18n="pBolsa7">5,00 la bolsa</span>
+    <div class="prod" data-nombre="Bolsa 7 trufas - Chocolate negro y pistacho" data-precio="5.00">
+      <div class="info"><div class="nombre" data-es="Chocolate negro y pistacho" data-fr="Chocolat noir et pistache">Chocolate negro y pistacho</div><div class="precio">5,00</div></div>
       <div class="qty"><button type="button" class="menos" aria-label="Quitar">−</button><span class="cant">0</span><button type="button" class="mas" aria-label="Añadir">+</button></div>
     </div>
-  </section>
+    <div class="prod" data-nombre="Bolsa 7 trufas - Chocolate negro con avellana entera" data-precio="5.00">
+      <div class="info"><div class="nombre" data-es="Chocolate negro con avellana entera" data-fr="Chocolat noir et noisette entière">Chocolate negro con avellana entera</div><div class="precio">5,00</div></div>
+      <div class="qty"><button type="button" class="menos" aria-label="Quitar">−</button><span class="cant">0</span><button type="button" class="mas" aria-label="Añadir">+</button></div>
+    </div>
+    <div class="prod" data-nombre="Bolsa 7 trufas - Chocolate con leche y pistacho" data-precio="5.00">
+      <div class="info"><div class="nombre" data-es="Chocolate con leche y pistacho" data-fr="Chocolat au lait et pistache">Chocolate con leche y pistacho</div><div class="precio">5,00</div></div>
+      <div class="qty"><button type="button" class="menos" aria-label="Quitar">−</button><span class="cant">0</span><button type="button" class="mas" aria-label="Añadir">+</button></div>
+    </div>
+    <div class="prod" data-nombre="Bolsa 7 trufas - Chocolate con leche y avellana" data-precio="5.00">
+      <div class="info"><div class="nombre" data-es="Chocolate con leche y avellana" data-fr="Chocolat au lait et noisette">Chocolate con leche y avellana</div><div class="precio">5,00</div></div>
+      <div class="qty"><button type="button" class="menos" aria-label="Quitar">−</button><span class="cant">0</span><button type="button" class="mas" aria-label="Añadir">+</button></div>
+    </div>
+    <div class="prod" data-nombre="Bolsa 7 trufas - Chocolate con leche chispa" data-precio="5.00">
+      <div class="info"><div class="nombre" data-es="Chocolate con leche chispa" data-fr="Chocolat au lait et pépites">Chocolate con leche chispa</div><div class="precio">5,00</div></div>
+      <div class="qty"><button type="button" class="menos" aria-label="Quitar">−</button><span class="cant">0</span><button type="button" class="mas" aria-label="Añadir">+</button></div>
+    </div>
+    <div class="prod" data-nombre="Bolsa 7 trufas - Chocolate blanco lotus" data-precio="5.00">
+      <div class="info"><div class="nombre" data-es="Chocolate blanco lotus" data-fr="Chocolat blanc spéculoos">Chocolate blanco lotus</div><div class="precio">5,00</div></div>
+      <div class="qty"><button type="button" class="menos" aria-label="Quitar">−</button><span class="cant">0</span><button type="button" class="mas" aria-label="Añadir">+</button></div>
+    </div>
 
-  <section class="card">
-    <h2 data-i18n="hCajitas">Cajitas de 6 trufas</h2>
-    <p class="desc" data-i18n="dCajitas">Cajita de 6 trufas</p>
-    <span class="precio-cat" data-i18n="pCajitas">10,00 la cajita</span>
-    <img class="foto" src="trufas-chocolate.jpg" alt="Trufas de chocolate rellenas y decoradas">
-
-    <div class="prod" data-nombre="Cajita 6 trufas" data-precio="10.00">
-      <div class="info"><div class="nombre" data-es="Cajita de 6 trufas" data-fr="Petite boîte de 6 truffes">Cajita de 6 trufas</div><div class="precio">10,00</div></div>
+    <h3 class="sub" data-i18n="hCajita6">Cajita de 6 trufas</h3>
+    <span class="precio-cat" data-i18n="pCajita6">10,00 la cajita</span>
+    <div class="prod" data-nombre="Cajita 6 trufas - Chocolate negro y pistacho" data-precio="10.00">
+      <div class="info"><div class="nombre" data-es="Chocolate negro y pistacho" data-fr="Chocolat noir et pistache">Chocolate negro y pistacho</div><div class="precio">10,00</div></div>
+      <div class="qty"><button type="button" class="menos" aria-label="Quitar">−</button><span class="cant">0</span><button type="button" class="mas" aria-label="Añadir">+</button></div>
+    </div>
+    <div class="prod" data-nombre="Cajita 6 trufas - Chocolate negro con avellana entera" data-precio="10.00">
+      <div class="info"><div class="nombre" data-es="Chocolate negro con avellana entera" data-fr="Chocolat noir et noisette entière">Chocolate negro con avellana entera</div><div class="precio">10,00</div></div>
+      <div class="qty"><button type="button" class="menos" aria-label="Quitar">−</button><span class="cant">0</span><button type="button" class="mas" aria-label="Añadir">+</button></div>
+    </div>
+    <div class="prod" data-nombre="Cajita 6 trufas - Chocolate con leche y pistacho" data-precio="10.00">
+      <div class="info"><div class="nombre" data-es="Chocolate con leche y pistacho" data-fr="Chocolat au lait et pistache">Chocolate con leche y pistacho</div><div class="precio">10,00</div></div>
+      <div class="qty"><button type="button" class="menos" aria-label="Quitar">−</button><span class="cant">0</span><button type="button" class="mas" aria-label="Añadir">+</button></div>
+    </div>
+    <div class="prod" data-nombre="Cajita 6 trufas - Chocolate con leche y avellana" data-precio="10.00">
+      <div class="info"><div class="nombre" data-es="Chocolate con leche y avellana" data-fr="Chocolat au lait et noisette">Chocolate con leche y avellana</div><div class="precio">10,00</div></div>
+      <div class="qty"><button type="button" class="menos" aria-label="Quitar">−</button><span class="cant">0</span><button type="button" class="mas" aria-label="Añadir">+</button></div>
+    </div>
+    <div class="prod" data-nombre="Cajita 6 trufas - Chocolate con leche chispa" data-precio="10.00">
+      <div class="info"><div class="nombre" data-es="Chocolate con leche chispa" data-fr="Chocolat au lait et pépites">Chocolate con leche chispa</div><div class="precio">10,00</div></div>
+      <div class="qty"><button type="button" class="menos" aria-label="Quitar">−</button><span class="cant">0</span><button type="button" class="mas" aria-label="Añadir">+</button></div>
+    </div>
+    <div class="prod" data-nombre="Cajita 6 trufas - Chocolate blanco lotus" data-precio="10.00">
+      <div class="info"><div class="nombre" data-es="Chocolate blanco lotus" data-fr="Chocolat blanc spéculoos">Chocolate blanco lotus</div><div class="precio">10,00</div></div>
       <div class="qty"><button type="button" class="menos" aria-label="Quitar">−</button><span class="cant">0</span><button type="button" class="mas" aria-label="Añadir">+</button></div>
     </div>
   </section>
@@ -326,6 +363,7 @@ const ANTELACION_DIAS = 3;
 
 const T = {
   es: {
+    hTrufas: "Trufas", dTrufas: "Elige tu variante", hBolsa7: "Bolsa de 7 trufas", pBolsa7: "5,00 la bolsa", hCajita6: "Cajita de 6 trufas", pCajita6: "10,00 la cajita",
     titulo: "Mercado de Navidad",
     subtitulo: "Haz tu pedido ahora, recógelo más tarde",
     aviso: "<strong>Pedidos con al menos 3 días de antelación.</strong><br>El lugar de recogida se confirma por teléfono o correo.",
@@ -352,6 +390,7 @@ const T = {
     errHora: "Elige una hora de recogida."
   },
   fr: {
+    hTrufas: "Truffes", dTrufas: "Choisissez votre variante", hBolsa7: "Sachet de 7 truffes", pBolsa7: "5,00 le sachet", hCajita6: "Petite boîte de 6 truffes", pCajita6: "10,00 la petite boîte",
     titulo: "Marché de Noël",
     subtitulo: "Commandez maintenant, récupérez plus tard",
     aviso: "<strong>Commandes au moins 3 jours à l'avance.</strong><br>Le lieu de retrait est confirmé par téléphone ou par e-mail.",
