@@ -113,6 +113,13 @@
   .caja .qty button:disabled { opacity: .3; cursor: default; }
   .btn-x { background: none; border: none; color: var(--gris); cursor: pointer; font: inherit; text-decoration: underline; }
   .btn-sec { display: block; width: 100%; margin: 6px 0 10px; padding: 11px; background: transparent; border: 1px dashed var(--oro); border-radius: 12px; color: var(--rosa-oscuro); font: inherit; font-weight: 700; cursor: pointer; }
+  .tabla-carta { width: 100%; border-collapse: collapse; font-size: 1.02rem; }
+  .tabla-carta th { text-align: left; color: var(--gris); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; padding: 4px 4px 8px; }
+  .tabla-carta td { padding: 9px 4px; border-top: 1px dashed rgba(184,152,90,.5); }
+  .tabla-carta td:nth-child(2) { text-align: right; font-weight: 700; color: var(--rosa-oscuro); white-space: nowrap; padding-right: 12px; }
+  .tabla-carta th:nth-child(2) { text-align: right; padding-right: 12px; }
+  .tabla-carta th:nth-child(3), .tabla-carta td:nth-child(3) { width: 1%; white-space: nowrap; }
+  .tabla-carta a { color: var(--rosa-oscuro); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--oro); }
   .foto {
     width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block;
     border-radius: 16px; border: 3px solid #fff; box-shadow: 0 6px 16px rgba(60,40,30,.15);
@@ -205,8 +212,19 @@
 
   <div style="height:22px"></div>
 
+  <section class="card carta">
+    <h2 data-i18n="cartaTit">Carta de productos</h2>
+    <table class="tabla-carta">
+      <tr><th data-i18n="cProducto">Producto</th><th data-i18n="cPrecio">Precio</th><th></th></tr>
+      <tr><td data-i18n="cMacCajas">Cajas de 7 macarons</td><td>12,00</td><td><a href="#sec-macarons-cajas" data-i18n="ver">Ver</a></td></tr>
+      <tr><td data-i18n="cMacBolsas">Bolsas de 3 macarons</td><td>5,00</td><td><a href="#sec-macarons-bolsas" data-i18n="ver">Ver</a></td></tr>
+      <tr><td data-i18n="cTrufas">Bolsitas de 6 trufas (1 a 3 sabores)</td><td>5,00</td><td><a href="#sec-trufas" data-i18n="ver">Ver</a></td></tr>
+      <tr><td data-i18n="cBombones">Cajitas de 6 bombones</td><td>10,00</td><td><a href="#sec-bombones" data-i18n="ver">Ver</a></td></tr>
+    </table>
+  </section>
+
   <!-- PRODUCTOS: el data-es va al pedido de la hoja (siempre en español). data-fr es el nombre en francés. -->
-  <section class="card">
+  <section class="card" id="sec-macarons-cajas">
     <h2 data-i18n="hCajas">Cajas de 7 macarons</h2>
     <p class="desc" data-i18n="dCajas">Caja de 7 macarons · elige el sabor</p>
     <span class="precio-cat" data-i18n="pCajas">12,00 la caja</span>
@@ -230,7 +248,7 @@
     </div>
   </section>
 
-  <section class="card">
+  <section class="card" id="sec-macarons-bolsas">
     <h2 data-i18n="hBolsas3">Bolsas de 3 macarons</h2>
     <p class="desc" data-i18n="dBolsas3">Bolsa de 3 macarons con sabores concretos</p>
     <span class="precio-cat" data-i18n="pBolsas3">5,00 la bolsa</span>
@@ -250,7 +268,7 @@
     </div>
   </section>
 
-  <section class="card">
+  <section class="card" id="sec-trufas">
     <h2 data-i18n="hTrufas">Bolsitas de trufas</h2>
     <p class="desc" data-i18n="dTrufas">Cada bolsita tiene 6 trufas · elige de 1 a 3 sabores</p>
     <span class="precio-cat" data-i18n="pBolsita">5,00 la bolsita</span>
@@ -260,7 +278,7 @@
     <button type="button" class="btn-sec" id="addCaja" data-i18n="addCaja">+ Añadir una caja</button>
   </section>
 
-  <section class="card">
+  <section class="card" id="sec-bombones">
     <h2 data-i18n="hBombones">Bombones</h2>
     <p class="desc" data-i18n="dBombones">Cajita con 6 bombones</p>
     <span class="precio-cat" data-i18n="pBombones">10,00 la cajita</span>
@@ -340,12 +358,13 @@ const ANTELACION_DIAS = 3;
 
 const T = {
   es: {
+    cartaTit: "Carta de productos", cProducto: "Producto", cPrecio: "Precio", cMacCajas: "Cajas de 7 macarons", cMacBolsas: "Bolsas de 3 macarons", cTrufas: "Bolsitas de 6 trufas (1 a 3 sabores)", cBombones: "Cajitas de 6 bombones", ver: "Ver", errCerrado: "Los pedidos están cerrados desde el 21 de diciembre.", errHora24: "El 24 de diciembre la recogida es solo hasta las 12:00.",
     hBombones: "Bombones", dBombones: "Cajita con 6 bombones", pBombones: "10,00 la cajita",
     cajaTit: "Bolsita", quitar: "Quitar", trufas: "trufas", addCaja: "+ Añadir una bolsita", dCajita6: "Elige de 1 a 3 sabores por caja (6 trufas)", errCaja: "Cada bolsita debe tener 6 trufas y entre 1 y 3 sabores.",
     hTrufas: "Bolsitas de trufas", dTrufas: "Cada bolsita tiene 6 trufas · elige de 1 a 3 sabores", pBolsita: "5,00 la bolsita", hBolsa7: "Bolsa de 7 trufas", pBolsa7: "5,00 la bolsa", hCajita6: "Cajita de 6 trufas", pCajita6: "10,00 la cajita",
     titulo: "Mercado de Navidad",
     subtitulo: "Haz tu pedido ahora, recógelo más tarde",
-    aviso: "<strong>Pedidos con al menos 3 días de antelación.</strong><br>El lugar de recogida se confirma por teléfono o correo.",
+    aviso: "<strong>Pedidos con al menos 3 días de antelación.</strong><br>El lugar de recogida se confirma por teléfono o correo.<br><strong>Pedidos hasta el 21 de diciembre.</strong> Entrega límite: 24 de diciembre al mediodía.",
     hCajas: "Cajas de 7 macarons", dCajas: "Caja de 7 macarons · elige el sabor", pCajas: "12,00 la caja",
     hBolsas3: "Bolsas de 3 macarons", dBolsas3: "Bolsa de 3 macarons con sabores concretos", pBolsas3: "5,00 la bolsa",
     hBolsas7: "Bolsas de 7 trufas", dBolsas7: "Bolsa de 7 trufas", pBolsas7: "5,00 la bolsa",
@@ -369,12 +388,13 @@ const T = {
     errHora: "Elige una hora de recogida."
   },
   fr: {
+    cartaTit: "Carte des produits", cProducto: "Produit", cPrecio: "Prix", cMacCajas: "Boîtes de 7 macarons", cMacBolsas: "Sachets de 3 macarons", cTrufas: "Sachets de 6 truffes (1 à 3 parfums)", cBombones: "Boîtes de 6 bonbons", ver: "Voir", errCerrado: "Les commandes sont closes depuis le 21 décembre.", errHora24: "Le 24 décembre, le retrait se fait uniquement jusqu'à midi.",
     hBombones: "Bonbons", dBombones: "Boîte de 6 bonbons", pBombones: "10,00 la boîte",
     cajaTit: "Sachet", quitar: "Retirer", trufas: "truffes", addCaja: "+ Ajouter un sachet", dCajita6: "Choisissez de 1 à 3 parfums par boîte (6 truffes)", errCaja: "Chaque sachet doit contenir 6 truffes et de 1 à 3 parfums.",
     hTrufas: "Sachets de truffes", dTrufas: "Chaque sachet contient 6 truffes · choisissez de 1 à 3 parfums", pBolsita: "5,00 le sachet", hBolsa7: "Sachet de 7 truffes", pBolsa7: "5,00 le sachet", hCajita6: "Petite boîte de 6 truffes", pCajita6: "10,00 la petite boîte",
     titulo: "Marché de Noël",
     subtitulo: "Commandez maintenant, récupérez plus tard",
-    aviso: "<strong>Commandes au moins 3 jours à l'avance.</strong><br>Le lieu de retrait est confirmé par téléphone ou par e-mail.",
+    aviso: "<strong>Commandes au moins 3 jours à l'avance.</strong><br>Le lieu de retrait est confirmé par téléphone ou par e-mail.<br><strong>Commandes jusqu'au 21 décembre.</strong> Livraison limite : 24 décembre à midi.",
     hCajas: "Boîtes de 7 macarons", dCajas: "Boîte de 7 macarons · choisissez le parfum", pCajas: "12,00 la boîte",
     hBolsas3: "Sachets de 3 macarons", dBolsas3: "Sachet de 3 macarons aux parfums sélectionnés", pBolsas3: "5,00 le sachet",
     hBolsas7: "Sachets de 7 truffes", dBolsas7: "Sachet de 7 truffes", pBolsas7: "5,00 le sachet",
@@ -425,6 +445,14 @@ const hoy = new Date();
 const minimo = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + ANTELACION_DIAS);
 const aIso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 fechaInput.min = aIso(minimo);
+fechaInput.max = "2026-12-24";
+const CIERRE_PEDIDOS = new Date(2026, 11, 21, 23, 59, 59);
+function ajustarHoras() {
+  const esDia24 = fechaInput.value === "2026-12-24";
+  Array.from(document.getElementById("hora").options).forEach(o => { if (o.value) o.disabled = esDia24 && o.value !== "10:00 - 12:00"; });
+  if (esDia24 && document.getElementById("hora").value && document.getElementById("hora").value !== "10:00 - 12:00") document.getElementById("hora").value = "";
+}
+fechaInput.addEventListener("change", ajustarHoras);
 
 function cambiar(f, delta) {
   f.querySelector(".cant").textContent = Math.max(0, cantidad(f) + delta);
@@ -457,6 +485,7 @@ function leerPedido() {
   const notas = document.getElementById("notas").value.trim();
 
   // Siempre en español para la hoja
+  if (new Date() > CIERRE_PEDIDOS) return error("errCerrado");
   const lineas = filas.filter(f => cantidad(f) > 0).map(f => {
     const c = cantidad(f), p = parseFloat(f.dataset.precio);
     return { producto: f.dataset.nombre, cantidad: c, precio: p, importe: Math.round(p * c * 100) / 100 };
@@ -474,6 +503,7 @@ function leerPedido() {
   if (!fecha) return error("errFecha");
   if (fecha < fechaInput.min) return error("errFechaMin");
   if (!hora) return error("errHora");
+  if (fecha === "2026-12-24" && hora !== "10:00 - 12:00") return error("errHora24");
 
   const fechaLegible = new Date(fecha + "T12:00:00").toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
