@@ -230,8 +230,8 @@
     <span class="precio-cat" data-i18n="pCajas">12,00 la caja</span>
     <img class="foto" src="caja-macarons.jpg" alt="Caja de macarons de varios sabores">
 
-    <div class="prod" data-nombre="Caja 7 macarons - Caja base" data-precio="12.00" data-base="1">
-      <div class="info"><div class="nombre" data-es="Caja base · 1 de cada sabor" data-fr="Boîte de base · 1 de chaque parfum">Caja base · 1 de cada sabor</div><div class="precio">12,00</div></div>
+    <div class="prod" data-nombre="Caja 7 macarons - Caja degustación" data-precio="12.00" data-base="1">
+      <div class="info"><div class="nombre" data-es="Caja degustación · 1 de cada sabor" data-fr="Boîte dégustation · 1 de chaque parfum">Caja degustación · 1 de cada sabor</div><div class="precio">12,00</div></div>
       <div class="qty"><button type="button" class="menos" aria-label="Quitar">−</button><span class="cant">0</span><button type="button" class="mas" aria-label="Añadir">+</button></div>
     </div>
     <h3 class="sub" data-i18n="hPersonal">Caja personalizada</h3>
@@ -495,7 +495,7 @@ function leerPedido() {
   }
   filas.filter(f => f.dataset.base).forEach(f => {
     const q = cantidad(f);
-    if (q > 0) SABORES_MAC.forEach(s => detalle.push({ caja: "Caja base", sabor: s.es, cantidad: q }));
+    if (q > 0) SABORES_MAC.forEach(s => detalle.push({ caja: "Caja degustación", sabor: s.es, cantidad: q }));
   });
   if (lineas.length === 0) return error("errProd");
   if (!nombre || !telefono || !email) return error("errDatos");
